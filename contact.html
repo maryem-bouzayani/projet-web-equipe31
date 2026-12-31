@@ -1,39 +1,136 @@
 <!DOCTYPE html>
 <html lang="fr">
-  <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Mon cercle - La Boussole du Cœur</title>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&amp;family=Nunito:wght@400;700&amp;display=swap">
-    <link rel="stylesheet" href="css/style.css">
-    <script src="js/script.js" defer></script>
-  </head>
-  <body>
-    <header class="haut" id="haut">
-      <a class="logo" href="index.html"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><polygon points="12,5 15,12 12,19 9,12" fill="currentColor"/></svg> La Boussole du Cœur</a>
-      <button type="button" id="btnMenu" class="btn-menu">Menu</button>
-      <nav>
-        <ul id="menu" class="menu">
-          <li><a href="index.html">Accueil</a></li>
-          <li><a href="quiz.html">Quiz</a></li>
-          <li><a href="services.html">Idées</a></li>
-          <li><a href="galerie.html">Galerie</a></li>
-          <li><a href="apropos.html">À propos</a></li>
-          <li><a href="contact.html">Mon cercle</a></li>
-        </ul>
-      </nav>
-    </header>
-    <main class="contenu">
-      <h1>Mon cercle</h1>
-      <!-- Contenu de la page contact.html -->
-    </main>
-    <footer class="bas">
-      <div>
-        <p><strong>La Boussole du Cœur</strong><br>Projet web L2 ESEN</p>
-        <p><a href="mailto:contact@boussole.example">contact@boussole.example</a></p>
-        <p><a href="tel:+21600000000">+216 00 000 000</a></p>
-        <p><a href="#haut">Retour en haut</a></p>
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mon cercle - La Boussole du Cœur</title>
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&amp;family=Nunito:wght@400;700&amp;display=swap">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/script.js" defer></script>
+</head>
+
+<body>
+  <header class="haut" id="haut">
+    <a class="logo" href="index.html"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2" />
+        <polygon points="12,5 15,12 12,19 9,12" fill="currentColor" />
+      </svg> La Boussole du Cœur</a>
+    <button type="button" id="btnMenu" class="btn-menu">Menu</button>
+    <nav>
+      <ul id="menu" class="menu">
+        <li><a href="index.html">Accueil</a></li>
+        <li><a href="quiz.html">Quiz</a></li>
+        <li><a href="services.html">Idées</a></li>
+        <li><a href="galerie.html">Galerie</a></li>
+        <li><a href="apropos.html">À propos</a></li>
+        <li><a href="contact.html">Mon cercle</a></li>
+      </ul>
+    </nav>
+  </header>
+  <h1>Mon cercle</h1>
+    <p class="intro-contact">Ajoutez une personne qui compte pour vous et notez comment prendre soin d’elle.</p>
+    <div class="infos-contact">
+      <a href="mailto:contact@boussole.example">contact@boussole.example</a>
+      <a href="tel:+21600000000">+216 00 000 000</a>
+    </div>
+    <!-- Formulaire -->
+    <form id="monForm" class="fiche" novalidate>
+      <div class="champ">
+        <label for="prenom">Prénom</label>
+        <input type="text" id="prenom" placeholder="Votre prénom" required>
+        <span class="err" id="errPrenom"></span>
       </div>
-    </footer>
-  </body>
+      <div class="champ">
+        <label for="nom">Nom</label>
+        <input type="text" id="nom" placeholder="Votre nom" required>
+        <span class="err" id="errNom"></span>
+      </div>
+      <div class="champ">
+        <label for="mail">E-mail</label>
+        <input type="email" id="mail" placeholder="exemple@site.com" required>
+        <span class="err" id="errMail"></span>
+      </div>
+      <div class="champ">
+        <label for="tel">Téléphone</label>
+        <input type="tel" id="tel" placeholder="12345678" required>
+        <span class="err" id="errTel"></span>
+      </div>
+      <div class="champ">
+        <label for="naissance">Date de naissance</label>
+        <input type="date" id="naissance" required>
+        <span class="err" id="errDate"></span>
+      </div>
+
+      <fieldset class="champ" id="blocGenre">
+        <legend>Genre</legend>
+        <label><input type="radio" name="genre" value="Femme" required> Femme</label>
+        <label><input type="radio" name="genre" value="Homme"> Homme</label>
+        <span class="err" id="errGenre"></span>
+      </fieldset>
+
+      <fieldset class="champ" id="blocFacons">
+        <legend>Façons préférées (centres d’intérêt)</legend>
+        <label><input type="checkbox" name="facons" value="Mots"> Mots</label>
+        <label><input type="checkbox" name="facons" value="Temps"> Temps</label>
+        <label><input type="checkbox" name="facons" value="Cadeaux"> Cadeaux</label>
+        <label><input type="checkbox" name="facons" value="Services"> Services</label>
+        <label><input type="checkbox" name="facons" value="Câlins"> Câlins</label>
+        <span class="err" id="errFacons"></span>
+      </fieldset>
+
+      <div class="champ">
+        <label for="note">Proximité (1 à 5)</label>
+        <input type="number" id="note" min="1" max="5" placeholder="1 à 5" required>
+      </div>
+      <div class="champ">
+        <label for="relation">Relation</label>
+        <select id="relation" required>
+          <option value="">Choisir</option>
+          <option value="Partenaire">Partenaire</option>
+          <option value="Ami(e)">Ami(e)</option>
+          <option value="Famille">Famille</option>
+        </select>
+      </div>
+      <div class="champ">
+        <label for="message">Message</label>
+        <textarea id="message" placeholder="Comment prendre soin de cette personne ?" required></textarea>
+        <span class="err" id="errMsg"></span>
+      </div>
+
+      <button type="submit" class="btn">Ajouter à mon cercle</button>
+    </form>
+
+    <!-- Tableau des résultats -->
+    <h2>Les personnes de mon cercle</h2>
+    <table class="tab-cercle">
+      <thead>
+        <tr>
+          <th>Prénom</th>
+          <th>Nom</th>
+          <th>E-mail</th>
+          <th>Téléphone</th>
+          <th>Date de naissance</th>
+          <th>Genre</th>
+          <th>Façons préférées</th>
+          <th>Proximité</th>
+          <th>Relation</th>
+          <th>Message</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody id="corpsTab"></tbody>
+    </table>
+  </main>
+  <footer class="bas">
+    <div>
+      <p><strong>La Boussole du Cœur</strong><br>Projet web L2 ESEN</p>
+      <p><a href="mailto:contact@boussole.example">contact@boussole.example</a></p>
+      <p><a href="tel:+21600000000">+216 00 000 000</a></p>
+      <p><a href="#haut">Retour en haut</a></p>
+    </div>
+  </footer>
+</body>
+
 </html>
