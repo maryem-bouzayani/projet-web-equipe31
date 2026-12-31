@@ -121,20 +121,45 @@ function ouvrirMenu() {
 
 // --- MEMBRE 3 : verifierEmail ---
 function verifierEmail() {
-  return true;
+  const mail = document.getElementById("mail").value.trim();
+  let texte = "";
+  // il faut un @ et un point après le @
+  if (mail.indexOf("@") === -1 || mail.lastIndexOf(".") < mail.indexOf("@")) {
+    texte = "Adresse e-mail invalide";
+  }
+  return msgErreur("mail", "errMail", texte);
 }
 
 // --- MEMBRE 3 : verifierGenre ---
 function verifierGenre() {
-  return true;
+  const choix = document.getElementsByName("genre");
+  let texte = "Choisissez un genre";
+  for (let i = 0; i < choix.length; i++) {
+    if (choix[i].checked) {
+      texte = "";
+    }
+  }
+  return msgErreur("blocGenre", "errGenre", texte);
 }
 
 // --- MEMBRE 3 : verifierInterets ---
 function verifierInterets() {
-  return true;
+  const cases = document.getElementsByName("facons");
+  let texte = "Cochez au moins une case";
+  for (let i = 0; i < cases.length; i++) {
+    if (cases[i].checked) {
+      texte = "";
+    }
+  }
+  return msgErreur("blocFacons", "errFacons", texte);
 }
 
 // --- MEMBRE 3 : verifierMessage ---
 function verifierMessage() {
-  return true;
+  const message = document.getElementById("message").value.trim();
+  let texte = "";
+  if (message.length < 10 || message.length > 300) {
+    texte = "Entre 10 et 300 caractères";
+  }
+  return msgErreur("message", "errMsg", texte);
 }
