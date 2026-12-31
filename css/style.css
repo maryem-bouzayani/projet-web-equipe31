@@ -3,6 +3,7 @@
   --couleur-secondaire: #C7B8EA;
   --couleur-fond: #FFF5F7;
   --couleur-texte: #3D2C3E;
+  --couleur-titre: #A83E66;
   --couleur-erreur: #C0392B;
   --couleur-succes: #2E8B57;
   --police-titre: "Fredoka", sans-serif;
@@ -13,25 +14,367 @@
 img { max-width: 100%; }
 
 /* ===== MEMBRE 2 : texte, header, menu, cartes, galerie, services ===== */
+/* Texte */
+body {
+  margin: 0;
+  font-family: var(--police-texte);
+  color: var(--couleur-texte);
+  line-height: 1.6;
+}
 
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--police-titre);
+  color: var(--couleur-titre);
+}
+
+h1 {
+  text-align: center;
+  font-size: 2.3rem;
+}
+
+a {
+  color: var(--couleur-titre);
+  transition: 0.3s;
+}
+
+/* Header */
+.haut {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.6rem 1.5rem;
+  background-color: white;
+  border-bottom: 4px solid var(--couleur-principale);
+}
+
+.logo {
+  font-family: var(--police-titre);
+  font-size: 1.4rem;
+  text-decoration: none;
+}
+
+.logo svg { vertical-align: middle; }
+.btn-menu { display: none; }
+
+/* Menu */
+.menu {
+  display: grid;
+  grid-auto-flow: column;
+  justify-content: end;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.menu a {
+  display: block;
+  padding: 0.4rem 0.9rem;
+  border-radius: 20px;
+  text-decoration: none;
+  color: var(--couleur-texte);
+}
+
+.menu a:hover {
+  background-color: var(--couleur-secondaire);
+}
+
+/* Boutons */
+.btn {
+  padding: 0.8rem 1.5rem;
+  font-family: var(--police-titre);
+  font-size: 1rem;
+  color: var(--couleur-texte);
+  background-color: var(--couleur-principale);
+  border: none;
+  border-radius: 25px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.btn:hover {
+  background-color: var(--couleur-secondaire);
+}
 
 /* ===== MEMBRE 2 : animations ===== */
 
-
 /* ===== MEMBRE 2 : responsive ===== */
 @media (max-width: 768px) {
+  .haut { grid-template-columns: 1fr; text-align: center; }
+  .menu { grid-auto-flow: row; grid-template-columns: repeat(3, 1fr); }
 }
+
 @media (max-width: 480px) {
+  .haut { position: relative; }
+  .menu { grid-template-columns: repeat(2, 1fr); }
 }
 
 /* ===== MEMBRE 3 : fond, footer, formulaire, tableau ===== */
+/* Fond (ancien dégradé doux, sans image) */
+body {
+  background-color: var(--couleur-fond);
+  background-image: linear-gradient(var(--couleur-fond), #F3EEFC);
+  min-height: 100vh;
+}
 
+.contenu {
+  max-width: 1100px;
+  width: 92%;
+  margin: 0 auto;
+  padding: 1.5rem 1rem;
+  font-size: 1.08rem;
+  color: #523A54;
+}
+
+.contenu p {
+  line-height: 1.75;
+}
+
+.intro-contact {
+  text-align: center;
+}
+
+/* Bloc E-mail + Téléphone propre */
+.infos-contact {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  max-width: 750px;
+  margin: 1rem auto 0 auto;
+}
+
+.infos-contact a {
+  padding: 0.5rem 1.2rem;
+  background-color: white;
+  border: 2px solid var(--couleur-secondaire);
+  border-radius: 25px;
+  text-decoration: none;
+  font-weight: bold;
+  box-shadow: 0 3px 8px rgba(168, 62, 102, 0.1);
+}
+
+.infos-contact a:hover {
+  background-color: var(--couleur-secondaire);
+  color: var(--couleur-texte);
+}
+
+/* Formulaire */
+.fiche {
+  max-width: 750px;
+  margin: 2rem auto;
+  padding: 2rem 2.5rem;
+  background-color: white;
+  border-top: 8px solid var(--couleur-principale);
+  border-radius: 20px;
+  box-shadow: 0 8px 20px rgba(168, 62, 102, 0.18);
+}
+
+.champ {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 1rem;
+}
+
+.champ label, .champ legend {
+  color: var(--couleur-titre);
+  font-weight: bold;
+}
+
+fieldset.champ {
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  border: 2px solid var(--couleur-secondaire);
+  border-radius: 12px;
+}
+
+fieldset.champ label {
+  color: var(--couleur-texte);
+  font-weight: normal;
+}
+
+.champ input, .champ select, .champ textarea {
+  padding: 0.6rem;
+  font-family: var(--police-texte);
+  background-color: var(--couleur-fond);
+  border: 2px solid var(--couleur-secondaire);
+  border-radius: 10px;
+  accent-color: var(--couleur-titre);
+}
+
+.champ input:focus, .champ select:focus, .champ textarea:focus {
+  outline: 3px solid var(--couleur-principale);
+}
+
+.fiche .btn {
+  display: block;
+  margin: 0 auto;
+}
+
+/* Bordures de validation */
+.fiche .ok { border: 2px solid var(--couleur-succes); }
+.fiche .faux { border: 2px solid var(--couleur-erreur); }
+.err { color: var(--couleur-erreur); font-size: 0.85rem; }
+
+/* Tableau */
+.tab-cercle {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: white;
+  margin-top: 1rem;
+}
+
+.tab-cercle th {
+  background-color: var(--couleur-principale);
+}
+
+.tab-cercle th, .tab-cercle td {
+  padding: 0.5rem;
+  border: 1px solid var(--couleur-secondaire);
+  text-align: left;
+}
+
+/* Footer */
+.bas {
+  margin-top: 2rem;
+  padding: 1rem;
+  background-color: var(--couleur-secondaire);
+}
+
+.bas a {
+  color: var(--couleur-texte);
+}
+
+.bas div {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+  text-align: center;
+}
 
 /* ===== MEMBRE 3 : index, contact, apropos, quiz ===== */
+/* Accueil */
+.accueil {
+  padding: 3rem 1rem;
+  text-align: center;
+  border-radius: 20px;
+  background-image: linear-gradient(var(--couleur-principale), var(--couleur-secondaire));
+}
 
+/* Sections et questions */
+.contenu section, .question {
+  margin-bottom: 1.5rem;
+  padding: 1.2rem 1.5rem;
+  background-color: white;
+  border-radius: 20px;
+  box-shadow: 0 4px 12px rgba(168, 62, 102, 0.12);
+}
+
+.contenu h2::after {
+  content: "";
+  display: block;
+  width: 60px;
+  height: 4px;
+  background-color: var(--couleur-principale);
+  border-radius: 2px;
+}
+
+/* Grille 2 colonnes pour Valeurs + Équipe */
+.grille-apropos {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+}
+
+/* Grille des 5 façons */
+.grille-facons {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.grille-facons article {
+  background-color: var(--couleur-fond);
+  padding: 1.2rem;
+  border-radius: 15px;
+  border-top: 4px solid var(--couleur-principale);
+  text-align: center;
+}
+
+.grille-facons h3 {
+  margin-top: 0;
+  font-size: 1.25rem;
+}
+
+/* Liste stylée pour Nos valeurs */
+.liste-valeurs {
+  list-style: none;
+  padding: 0;
+  margin: 1rem 0 0 0;
+}
+
+.liste-valeurs li {
+  background-color: var(--couleur-fond);
+  margin-bottom: 0.9rem;
+  padding: 0.85rem 1rem;
+  border-left: 5px solid var(--couleur-principale);
+  border-radius: 10px;
+}
+
+.liste-valeurs strong {
+  color: var(--couleur-titre);
+}
+
+/* À propos */
+blockquote {
+  margin: 1rem 0;
+  padding: 1rem;
+  font-style: italic;
+  opacity: 0.85;
+  background-color: var(--couleur-fond);
+  border-left: 6px solid var(--couleur-secondaire);
+  border-radius: 10px;
+}
+
+figure { text-align: center; }
+figure img { border-radius: 15px; }
+
+/* Conseil */
+.conseil {
+  margin: 1.5rem 0;
+  padding: 1rem 1.5rem;
+  background-color: white;
+  border-left: 6px solid var(--couleur-principale);
+  border-radius: 12px;
+}
+
+.conseil::before {
+  content: "\2665";
+  font-size: 1.5rem;
+  color: var(--couleur-principale);
+}
+
+/* Quiz */
+.question label {
+  display: block;
+  padding: 0.3rem;
+}
 
 /* ===== MEMBRE 3 : responsive ===== */
 @media (max-width: 768px) {
+  .grille-apropos { grid-template-columns: 1fr; }
+  .bas div { grid-template-columns: repeat(2, 1fr); }
+  .tab-cercle { display: block; overflow-x: auto; }
 }
+
 @media (max-width: 480px) {
+  .bas div { grid-template-columns: 1fr; }
+  .fiche { padding: 1rem; }
+  .accueil { padding: 1.5rem 0.5rem; }
 }
