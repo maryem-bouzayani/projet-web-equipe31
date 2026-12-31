@@ -26,6 +26,97 @@
     <main class="contenu">
       <h1>Quiz : qu’est-ce qui vous touche le plus ?</h1>
       <!-- Contenu de la page quiz.html -->
+      <p>Choisissez une réponse par question.</p>
+      <fieldset class="question">
+        <legend>1. Après une journée difficile, qu’est-ce qui vous aide le plus ?</legend>
+        <label><input type="radio" name="q1" value="services"> Quelqu’un qui fait une tâche à votre place</label>
+        <label><input type="radio" name="q1" value="calins"> Un long câlin</label>
+        <label><input type="radio" name="q1" value="mots"> Entendre « tu as fait de ton mieux »</label>
+        <label><input type="radio" name="q1" value="cadeaux"> Une petite surprise</label>
+        <label><input type="radio" name="q1" value="temps"> Quelqu’un qui reste avec vous</label>
+      </fieldset>
+      <fieldset class="question">
+        <legend>2. Pour votre anniversaire, vous préférez :</legend>
+        <label><input type="radio" name="q2" value="calins"> Des embrassades chaleureuses</label>
+        <label><input type="radio" name="q2" value="cadeaux"> Un cadeau bien choisi</label>
+        <label><input type="radio" name="q2" value="mots"> Une lettre sincère</label>
+        <label><input type="radio" name="q2" value="temps"> Une journée ensemble</label>
+        <label><input type="radio" name="q2" value="services"> Qu’on organise tout pour vous</label>
+      </fieldset>
+      <fieldset class="question">
+        <legend>3. Un proche vous manque. Vous aimeriez :</legend>
+        <label><input type="radio" name="q3" value="calins"> Le serrer dans vos bras</label>
+        <label><input type="radio" name="q3" value="temps"> Un long appel</label>
+        <label><input type="radio" name="q3" value="cadeaux"> Recevoir un colis</label>
+        <label><input type="radio" name="q3" value="services"> Qu’il vous aide, même à distance</label>
+        <label><input type="radio" name="q3" value="mots"> Un message affectueux</label>
+      </fieldset>
+      <fieldset class="question">
+        <legend>4. Avant un examen, vous appréciez :</legend>
+        <label><input type="radio" name="q4" value="calins"> Une main sur l’épaule</label>
+        <label><input type="radio" name="q4" value="services"> Qu’on prépare votre repas</label>
+        <label><input type="radio" name="q4" value="cadeaux"> Votre chocolat préféré</label>
+        <label><input type="radio" name="q4" value="temps"> Réviser à deux</label>
+        <label><input type="radio" name="q4" value="mots"> Un « je crois en toi »</label>
+      </fieldset>
+      <fieldset class="question">
+        <legend>5. Qu’est-ce qui vous blesse le plus ?</legend>
+        <label><input type="radio" name="q5" value="calins"> Une distance froide</label>
+        <label><input type="radio" name="q5" value="services"> Une promesse d’aide non tenue</label>
+        <label><input type="radio" name="q5" value="mots"> Des paroles dures</label>
+        <label><input type="radio" name="q5" value="temps"> Une personne distraite</label>
+        <label><input type="radio" name="q5" value="cadeaux"> Un jour important oublié</label>
+      </fieldset>
+      <fieldset class="question">
+        <legend>6. Le week-end idéal avec un proche :</legend>
+        <label><input type="radio" name="q6" value="services"> Bricoler ou ranger ensemble</label>
+        <label><input type="radio" name="q6" value="calins"> Regarder un film blottis</label>
+        <label><input type="radio" name="q6" value="cadeaux"> Échanger de petits présents</label>
+        <label><input type="radio" name="q6" value="mots"> Se raconter ce qu’on ressent</label>
+        <label><input type="radio" name="q6" value="temps"> Une sortie à deux</label>
+      </fieldset>
+      <fieldset class="question">
+        <legend>7. Vous montrez souvent votre affection en :</legend>
+        <label><input type="radio" name="q7" value="calins"> Étant tactile</label>
+        <label><input type="radio" name="q7" value="services"> Rendant service</label>
+        <label><input type="radio" name="q7" value="mots"> Faisant des compliments</label>
+        <label><input type="radio" name="q7" value="temps"> Étant disponible</label>
+        <label><input type="radio" name="q7" value="cadeaux"> Offrant des choses</label>
+      </fieldset>
+      <fieldset class="question">
+        <legend>8. Vous êtes malade. Le plus touchant :</legend>
+        <label><input type="radio" name="q8" value="services"> Une soupe et les courses faites</label>
+        <label><input type="radio" name="q8" value="temps"> Une compagnie calme</label>
+        <label><input type="radio" name="q8" value="mots"> Des mots rassurants</label>
+        <label><input type="radio" name="q8" value="calins"> Une caresse sur le front</label>
+        <label><input type="radio" name="q8" value="cadeaux"> Un petit paquet réconfort</label>
+      </fieldset>
+      <fieldset class="question">
+        <legend>9. Après une dispute, la réconciliation passe par :</legend>
+        <label><input type="radio" name="q9" value="calins"> Une accolade</label>
+        <label><input type="radio" name="q9" value="cadeaux"> Un geste symbolique à offrir</label>
+        <label><input type="radio" name="q9" value="mots"> Des excuses claires</label>
+        <label><input type="radio" name="q9" value="temps"> Un moment pour discuter</label>
+        <label><input type="radio" name="q9" value="services"> Une action qui répare</label>
+      </fieldset>
+      <fieldset class="question">
+        <legend>10. Le souvenir qui vous fait sourire :</legend>
+        <label><input type="radio" name="q10" value="calins"> Un câlin inoubliable</label>
+        <label><input type="radio" name="q10" value="temps"> Une journée passée ensemble</label>
+        <label><input type="radio" name="q10" value="mots"> Une phrase qu’on vous a dite</label>
+        <label><input type="radio" name="q10" value="cadeaux"> Un objet offert</label>
+        <label><input type="radio" name="q10" value="services"> Une aide au bon moment</label>
+      </fieldset>
+      <button type="button" id="btnQuiz" class="btn">Voir mon résultat</button>
+      <p id="resQuiz"></p>
+      <h2>Les cinq résultats</h2>
+      <div class="liste-cartes">
+        <article class="carte"><h3>Mots</h3><p>Les paroles sincères vous touchent.</p><p>« J’aimerais t’entendre dire ce que tu apprécies chez moi. »</p></article>
+        <article class="carte"><h3>Temps</h3><p>Une présence attentive compte pour vous.</p><p>« J’aimerais une heure avec toi, sans téléphone. »</p></article>
+        <article class="carte"><h3>Cadeaux</h3><p>Vous aimez qu’on ait pensé à vous.</p><p>« Un petit rien choisi pour moi me fait très plaisir. »</p></article>
+        <article class="carte"><h3>Services</h3><p>Les actes valent beaucoup pour vous.</p><p>« Ton aide pour cette tâche me soulagerait. »</p></article>
+        <article class="carte"><h3>Câlins</h3><p>Le contact accepté vous rassure.</p><p>« Est-ce que je peux avoir un câlin ? »</p></article>
+      </div>
     </main>
     <footer class="bas">
       <div>
